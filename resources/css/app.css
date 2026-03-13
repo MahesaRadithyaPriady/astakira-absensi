@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.jsx';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer utilities {
+    .am-hero-pattern-dots {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+        background-size: 18px 18px;
+        mask-image: radial-gradient(circle at 35% 30%, black 0%, transparent 60%);
+        opacity: 0.55;
+    }
+
+    .am-hero-pattern-grid {
+        background-image: linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 56px 56px;
+        opacity: 0.35;
+    }
+
+    .am-hero-blob {
+        background: radial-gradient(circle at 30% 30%, rgba(16, 185, 129, 0.45), transparent 55%),
+            radial-gradient(circle at 70% 60%, rgba(99, 102, 241, 0.35), transparent 60%),
+            radial-gradient(circle at 50% 80%, rgba(56, 189, 248, 0.28), transparent 58%);
+        filter: blur(40px);
+        opacity: 0.85;
+        transform: translateZ(0);
+    }
+
+    .am-glass-circle {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 20px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    @keyframes am-float {
+        0% {
+            transform: translate3d(0, 0, 0);
+        }
+        50% {
+            transform: translate3d(0, -14px, 0);
+        }
+        100% {
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    @keyframes am-float-slow {
+        0% {
+            transform: translate3d(0, 0, 0);
+        }
+        50% {
+            transform: translate3d(0, -22px, 0);
+        }
+        100% {
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    @keyframes am-drift {
+        0% {
+            transform: translate3d(0, 0, 0);
+        }
+        50% {
+            transform: translate3d(16px, -10px, 0);
+        }
+        100% {
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    .am-float {
+        animation: am-float 6s ease-in-out infinite;
+        will-change: transform;
+    }
+
+    .am-float-slow {
+        animation: am-float-slow 10s ease-in-out infinite;
+        will-change: transform;
+    }
+
+    .am-drift {
+        animation: am-drift 12s ease-in-out infinite;
+        will-change: transform;
+    }
+}
